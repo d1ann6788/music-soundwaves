@@ -1,0 +1,18 @@
+{
+  "name": "soundwave",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "netlify dev",
+    "test": "node logic-tests.js && node tests/backend-tests.mjs",
+    "test:frontend": "node logic-tests.js",
+    "test:backend": "node tests/backend-tests.mjs",
+    "lint": "eslint app-*.js \"netlify/functions/**/*.js\" --max-warnings=999",
+    "load-test": "node scripts/load-test.js"
+  },
+  "devDependencies": {
+    "autocannon": "^8.0.0",
+    "eslint": "^10.8.1",
+    "netlify-cli": "^27.1.1"
+  }
+}

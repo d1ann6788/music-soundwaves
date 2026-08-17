@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#12151B">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SoundWave">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>SoundWave — Musik Gratis Tanpa Batas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="ambient"></div>
+
+<div id="app">
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar">
+    <div class="wordmark">
+      <div class="logo-glow">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <rect class="eq-bar" x="4" y="10" width="3.5" height="8" rx="1.75" fill="#14170D"/>
+          <rect class="eq-bar" x="10.2" y="4" width="3.5" height="20" rx="1.75" fill="#14170D" style="animation-delay:.15s"/>
+          <rect class="eq-bar" x="16.4" y="7" width="3.5" height="14" rx="1.75" fill="#14170D" style="animation-delay:.3s"/>
+        </svg>
+      </div>
+      SoundWave
+    </div>
+
+    <div class="nav-group">
+      <button class="nav-item active" data-view="home">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>
+        Beranda
+      </button>
+      <button class="nav-item" data-view="search">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        Cari
+      </button>
+      <button class="nav-item" data-view="liked">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 00-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z"/></svg>
+        Disukai
+      </button>
+      <button class="nav-item" data-view="queue">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h13M3 12h9M3 18h13M17 6l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Antrean
+      </button>
+      <button class="nav-item" data-view="history">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3" stroke-linecap="round"/></svg>
+        Riwayat
+      </button>
+      <button class="nav-item" data-view="downloads">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Unduhan
+      </button>
+      <button class="nav-item" data-view="settings">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 004.6 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.6a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        Pengaturan
+      </button>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-label">Genre</div>
+      <div class="genre-pills" id="genrePills"></div>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-label">Playlist Kamu</div>
+      <div class="playlist-list" id="playlistList"></div>
+      <button class="nav-item" id="newPlaylistBtn" style="margin-top:6px;" aria-label="Buat playlist baru">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
+        Playlist baru
+      </button>
+    </div>
+
+    <!-- PRIORITAS 4 (audit keamanan): kolom input Jamendo/YouTube API key
+         DIHAPUS dari sini. Sebelumnya user menempel key mereka sendiri
+         (model BYOK) yang tersimpan di localStorage perangkat masing-masing.
+         Sekarang seluruh komunikasi ke YouTube/Jamendo lewat backend
+         (/api/search) yang menyimpan key di environment variable SERVER,
+         jadi tidak ada lagi kolom key yang perlu diisi user sama sekali. -->
+  </aside>
+
+  <!-- MAIN -->
+  <main id="main">
+    <div class="topbar">
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input type="text" id="searchInput" placeholder="Cari lagu, artis, atau mood..." aria-label="Cari lagu, artis, atau mood">
+      </div>
+      <div class="source-toggle" id="sourceToggle">
+        <button class="src-btn active" data-src="jamendo">Indie · Bebas iklan</button>
+        <button class="src-btn" data-src="youtube">Mainstream · YouTube</button>
+      </div>
+    </div>
+
+    <div class="search-filters" id="searchFilters" style="display:none;">
+      <select class="filter-select" id="filterDuration">
+        <option value="">Semua durasi</option>
+        <option value="short">Pendek (&lt;3-4 menit)</option>
+        <option value="medium">Sedang (3-20 menit)</option>
+        <option value="long">Panjang (&gt;6-20 menit)</option>
+      </select>
+      <select class="filter-select" id="filterTag">
+        <option value="">Semua genre</option>
+        <option value="pop">Pop</option><option value="rock">Rock</option><option value="electronic">Electronic</option>
+        <option value="jazz">Jazz</option><option value="acoustic">Acoustic</option><option value="hiphop">Hip-hop</option>
+        <option value="ambient">Ambient</option><option value="folk">Folk</option><option value="classical">Classical</option>
+      </select>
+      <label class="filter-check" id="audioOnlyWrap" style="display:none;">
+        <input type="checkbox" id="audioOnlyFilter">
+        <span>Hanya audio resmi (tanpa video klip)</span>
+      </label>
+    </div>
+
+    <div class="offline-banner" id="offlineBanner">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 1l22 22M16.72 11.06A10.94 10.94 0 0119 12.55M5 12.55a10.94 10.94 0 015.17-2.39M10.71 5.05A16 16 0 0122.58 9M1.42 9a15.91 15.91 0 014.7-2.88M8.53 16.11a6 6 0 016.95 0M12 20h.01" stroke-linecap="round"/></svg>
+      <span>Tidak ada koneksi internet — pencarian & pemutaran lagu baru tidak akan berfungsi sampai koneksi kembali.</span>
+    </div>
+
+    <div class="content" id="content"></div>
+  </main>
+
+  <!-- PLAYER BAR -->
+  <div id="playerbar">
+    <div class="np-track" id="npTrack">
+      <div class="np-img-wrap">
+        <img id="npImg" src="" alt="">
+        <canvas id="visualizer" width="58" height="58"></canvas>
+      </div>
+      <div class="np-info">
+        <div class="np-title" id="npTitle">Belum ada lagu diputar</div>
+        <div class="np-sub" id="npSub">Cari sesuatu untuk mulai mendengarkan</div>
+      </div>
+    </div>
+
+    <div class="player-center">
+      <div class="controls">
+        <button class="ctrl-btn" id="shuffleBtn" title="Acak" aria-label="Acak urutan lagu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M4 4l5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="ctrl-btn" id="prevBtn" title="Sebelumnya" aria-label="Lagu sebelumnya">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zM20 6l-10 6 10 6z"/></svg>
+        </button>
+        <button class="ctrl-btn play-main" id="playBtn" title="Putar/Jeda" aria-label="Putar atau jeda">
+          <svg id="playIcon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <button class="ctrl-btn" id="nextBtn" title="Berikutnya" aria-label="Lagu berikutnya">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zM4 6l10 6-10 6z"/></svg>
+        </button>
+        <button class="ctrl-btn" id="repeatBtn" title="Ulang" aria-label="Ulangi lagu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 01-4 4H3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div class="seek-row">
+        <span class="time" id="curTime">0:00</span>
+        <div class="seekbar" id="seekbar" role="slider" tabindex="0" aria-label="Posisi putar lagu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="seekbar-fill" id="seekFill"></div></div>
+        <span class="time right" id="durTime">0:00</span>
+      </div>
+    </div>
+
+    <div class="player-right">
+      <div class="sleep-timer-wrap">
+        <button class="icon-btn" id="sleepTimerBtn" title="Sleep Timer" aria-label="Atur sleep timer">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6M12 2v2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span id="sleepTimerLabel"></span>
+        </button>
+        <div class="sleep-timer-menu" id="sleepTimerMenu">
+          <button data-sleep-min="15">15 menit</button>
+          <button data-sleep-min="30">30 menit</button>
+          <button data-sleep-min="45">45 menit</button>
+          <button data-sleep-min="60">1 jam</button>
+          <button data-sleep-min="0" id="sleepTimerOffBtn">Matikan Timer</button>
+        </div>
+      </div>
+      <button class="icon-btn" id="speedBtn" title="Kecepatan pemutaran" aria-label="Ubah kecepatan pemutaran" style="font-family:var(--font-mono); font-size:11px; font-weight:700; width:auto; padding:5px 8px;">1x</button>
+      <button class="icon-btn" id="lyricsBtn" title="Lirik" aria-label="Buka panel lirik">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zM21 16a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      </button>
+      <button class="icon-btn" id="likeBtn" title="Suka" aria-label="Tandai lagu ini disukai">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 00-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z"/></svg>
+      </button>
+      <div class="vol-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5zM19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07"/></svg>
+        <div class="volbar" id="volbar" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"><div class="volbar-fill" id="volFill"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL LIRIK SINKRON -->
+  <div id="lyrics-panel">
+    <div id="lyrics-panel-header">
+      <div>
+        <div id="lyricsTrackTitle">Lirik Lagu</div>
+        <div id="lyricsTrackSub"></div>
+      </div>
+      <button id="lyricsCloseBtn" title="Tutup" aria-label="Tutup panel lirik">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div id="lyrics-panel-body"></div>
+  </div>
+
+  <!-- PERBAIKAN BUG PEMUTARAN JAMENDO: atribut crossorigin="anonymous" DIHAPUS
+       dari sini. Atribut itu memaksa browser melakukan CORS-mode request untuk
+       audio — kalau CDN Jamendo (atau mirror tertentu) tidak mengirim header
+       Access-Control-Allow-Origin yang sesuai, browser MENOLAK TOTAL memuat
+       audio (bukan cuma warning, tapi gagal total — persis gejala "durasi
+       tetap 0:00, klik play tidak terjadi apa-apa"). Tanpa crossorigin, audio
+       lintas-domain SELALU bisa diputar normal (ini perilaku standar web,
+       dipakai hampir semua embed player audio) — konsekuensinya cuma
+       visualizer (analyser frequency data) bisa jadi flat/diam untuk sumber
+       lintas-domain yang "tainted" tanpa CORS, TAPI PEMUTARAN AUDIO ITU
+       SENDIRI TIDAK PERNAH TERGANGGU. Trade-off ini jauh lebih baik daripada
+       audio gagal total demi visualizer yang cuma bonus visual. -->
+  <audio id="audioElA" preload="metadata"></audio>
+  <audio id="audioElB" preload="metadata"></audio>
+</div>
+
+<div id="pl-popover-overlay">
+  <div id="pl-popover">
+    <div class="pl-pop-title" id="plPopTitle">Tambahkan ke playlist</div>
+    <div class="pl-pop-sub" id="plPopSub"></div>
+    <div class="pl-pop-list" id="plPopList"></div>
+    <div class="pl-pop-new" id="plPopNewBtn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
+      Buat playlist baru
+    </div>
+    <button class="pl-pop-done" id="plPopDoneBtn">Selesai</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div id="radioIndicator">
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 010 8.48M7.76 16.24a6 6 0 010-8.48M19.07 4.93a10 10 0 010 14.14M4.93 19.07a10 10 0 010-14.14"/></svg>
+  Mode Radio Aktif
+  <button id="stopRadioBtn" title="Matikan" aria-label="Matikan mode radio">✕</button>
+</div>
+
+<!-- ONBOARDING MODAL -->
+<!-- Overlay onboarding "tempel API key" DIHAPUS (PRIORITAS 4) — sejak
+     migrasi ke backend, aplikasi langsung bisa dipakai tanpa setup key
+     apa pun oleh user. Kalau backend belum dikonfigurasi (mis. saat
+     development sebelum env var diisi), pesan errornya muncul natural
+     lewat hasil pencarian ("Layanan sedang tidak tersedia"), bukan lewat
+     overlay terpisah yang sekarang tidak relevan lagi. -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script type="module" src="app-core.js"></script>
+<script type="module" src="supabase-config.js"></script>
+<script type="module" src="app-player.js"></script>
+<script type="module" src="app-api.js"></script>
+<script type="module" src="app-auth.js"></script>
+<script type="module" src="app-ui.js"></script>
+</body>
+</html>

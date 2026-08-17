@@ -1,0 +1,66 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# Redirect bersih supaya frontend memanggil /api/search, bukan path panjang
+# /.netlify/functions/search — lebih rapi dan lebih mudah diganti backend-nya
+# nanti (mis. pindah ke Cloudflare Workers) tanpa mengubah kode frontend.
+[[redirects]]
+  from = "/api/search"
+  to = "/.netlify/functions/search"
+  status = 200
+
+[[redirects]]
+  from = "/api/jamendo"
+  to = "/.netlify/functions/jamendo"
+  status = 200
+
+[[redirects]]
+  from = "/api/browse"
+  to = "/.netlify/functions/browse"
+  status = 200
+
+[[redirects]]
+  from = "/api/health"
+  to = "/.netlify/functions/health"
+  status = 200
+
+[[redirects]]
+  from = "/api/quota-status"
+  to = "/.netlify/functions/quota-status"
+  status = 200
+
+# ================= SECURITY HEADERS (PRIORITAS 4 — audit keamanan) =================
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    # CSP tetap mengizinkan iframe YouTube (untuk pemutaran video) dan koneksi ke
+    # Supabase + backend sendiri. connect-src TIDAK lagi mengizinkan googleapis.com
+    # atau api.jamendo.com langsung dari browser — semua lewat /api/search sekarang.
+    # PERBAIKAN BUG (ditemukan setelah deploy pertama): 2 domain kelupaan
+    # dimasukkan ke allowlist, menyebabkan lirik & pemutaran YouTube gagal:
+    #   - connect-src kurang https://lrclib.net -> fetch() lirik (app-player.js
+    #     `lrclibSearch()`) diblokir browser -> lirik tidak pernah muncul.
+    #   - script-src kurang https://www.youtube.com & https://s.ytimg.com ->
+    #     script loader YouTube IFrame API (`tag.src = '.../iframe_api'`)
+    #     diblokir browser -> player YouTube tidak pernah siap, klik play
+    #     tidak menghasilkan apa-apa (durasi tetap 0:00).
+    # PERBAIKAN BUG TAMBAHAN (ditemukan lewat audit menyeluruh): Google Fonts
+    # (Fraunces, Plus Jakarta Sans, JetBrains Mono — dipakai index.html:15)
+    # SEJAK AWAL tidak pernah masuk allowlist CSP sama sekali:
+    #   - style-src kurang https://fonts.googleapis.com -> stylesheet Google
+    #     Fonts diblokir, jadi definisi @font-face di dalamnya tidak pernah
+    #     sampai ke browser.
+    #   - font-src (directive terpisah, tidak otomatis ikut style-src/default-src)
+    #     kurang https://fonts.gstatic.com -> bahkan kalau stylesheet-nya lolos,
+    #     file font sungguhan (.woff2) tetap akan diblokir terpisah.
+    # Efeknya diam-diam (browser fallback ke font sistem, tidak error mencolok),
+    # makanya baru ketahuan lewat audit kode, bukan laporan user.
+    Content-Security-Policy = "default-src 'self'; img-src 'self' https: data:; media-src 'self' https: blob:; frame-src https://www.youtube.com; connect-src 'self' https://*.supabase.co https://lrclib.net; script-src 'self' https://cdn.jsdelivr.net https://www.youtube.com https://s.ytimg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com"
